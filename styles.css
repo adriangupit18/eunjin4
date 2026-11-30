@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #f7eee5;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #2b2521;
+  background:
+    radial-gradient(circle at 50% 0, rgba(255,255,255,.95), transparent 520px),
+    #f7eee5;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(18px, calc((100vw - 700px) / 2));
+  background: rgba(255, 252, 247, .96);
+  border-bottom: 1px solid rgba(183, 74, 66, .16);
+  box-shadow: 0 2px 12px rgba(94, 63, 48, .06);
+  backdrop-filter: blur(8px);
+}
+
+.topbar-title {
+  color: #a84c43;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.upload-button {
+  padding: 8px 12px;
+  border: 1px solid #b85a51;
+  border-radius: 999px;
+  color: #a84c43;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#portfolio-upload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portfolio-shell {
+  width: 100%;
+  min-height: calc(100vh - 58px);
+  display: flex;
+  justify-content: center;
+  padding: 18px 12px 70px;
+}
+
+.paper-frame {
+  position: relative;
+  width: min(768px, 100%);
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(91, 58, 42, .14);
+  line-height: 0;
+}
+
+.paper-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* These percentage positions follow the evidence boxes in the template image. */
+.paper-frame .evidence-photo {
+  position: absolute;
+  z-index: 1;
+  top: var(--slot-top);
+  left: 42.8385%;
+  width: 31.6406%;
+  height: 0.7709%;
+  object-fit: contain;
+  background: #fffaf0;
+}
+
+.toc-number-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.toc-mask,
+.toc-page-number {
+  position: absolute;
+  top: var(--toc-top);
+  height: 0.09%;
+  background: #fff7ea;
+}
+
+.toc-mask {
+  z-index: 2;
+}
+
+.toc-page-number {
+  z-index: 3;
+  right: 24%;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  padding: 0 1px;
+  color: #34443a;
+  font-size: clamp(3px, 0.78vw, 6px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    height: 52px;
+  }
+
+  .topbar-title {
+    font-size: 14px;
+  }
+
+  .upload-button {
+    font-size: 11px;
+  }
+
+  .portfolio-shell {
+    min-height: calc(100vh - 52px);
+    padding: 8px 0 40px;
+  }
+
+  .paper-frame {
+    width: 100%;
+  }
+}
